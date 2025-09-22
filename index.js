@@ -1,14 +1,8 @@
-const Koa = require('koa');
+const MoiraiCore =  require('./moirai-core')
 
-//koa实例
-const app = new Koa();
+//启动项目
+MoiraiCore.start({
+    name: 'moirai-project',
+});
 
-//启动服务
-try {
-    const port = process.env.PORT || 8080;
-    const host = process.env.IP || '0.0.0.0';
-    app.listen(port, host);
-    console.log(`Server running at http://${host}:${port}/`);
-} catch (error) {
-    console.error(error);
-}
+
